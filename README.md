@@ -21,10 +21,10 @@
 [comment]: <> (General Public License along with this program.)
 [comment]: <> (If not, see <https://www.gnu.org/licenses/>.)
 
-# Encoding Tools manual
+# EVM GNUPG manual
 
-[Encoding Tools](
-  https://github.com/themartiancompany/encoding-tools)
+[EVM GNUPG](
+  https://github.com/themartiancompany/evm-gnupg)
 collection manuals.
 
 ## Installation
@@ -42,7 +42,7 @@ the uncensorable
 [Ur](
   https://github.com/themartiancompany/ur)
 user repository and application store as
-`encoding-tools`.
+`evm-gnupg`.
 The source code is published on the
 [Ethereum Virtual Machine File System](
   https://github.com/themartiancompany/evmfs)
@@ -52,14 +52,14 @@ To install it from there just type
 
 ```bash
 ur \
-  encoding-tools
+  evm-gnupg
 ```
 
 A censorable HTTP Github mirror of the recipe published there,
 containing a full list of the software dependencies needed to run the
 tools is hosted on
-[encoding-tools-ur](
-  https://github.com/themartiancompany/encoding-tools-ur).
+[evm-gnupg-ur](
+  https://github.com/themartiancompany/evm-gnupg-ur).
 Be aware the mirror could go offline any time as Github and more
 in general all HTTP resources are inherently unstable and censorable.
 
