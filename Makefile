@@ -62,10 +62,7 @@ install-man:
 	$(INSTALL_DIR) \
 	  "$(MAN_DIR)/man1"
 	rst2man \
-	  "bin2txt.1.rst" \
-	  "$(MAN_DIR)/man1/bin2txt.1"
-	rst2man \
-	  "txt2bin.1.rst" \
-	  "$(MAN_DIR)/man1/txt2bin.1"
+	  "evm-gpg.1.rst" \
+	  "$(MAN_DIR)/man1/evm-gpg.1"
 
 .PHONY: install install-doc install-man
