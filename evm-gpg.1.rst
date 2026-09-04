@@ -197,6 +197,14 @@ LibEVM options
                         are all those supported by
                         evm-chains-info and RPC addresses.
 
+
+Application options
+======================
+
+-B gnupg-backend        GNUPG application backend.
+                        It can be 'gpg' or 'openpgpjs'.
+-W cache-dir            Work directory.
+
 -h                      Displays help.
 -c                      Enables color output
 -v                      Enables verbose output
