@@ -52,7 +52,18 @@ _INSTALL_DIR=\
   install \
     -vdm755
 
-all:
+all: build-man
+
+build-man:
+
+	mkdir \
+	  -p \
+	  "build"
+	for _file in $(MAN_FILES); do \
+	  rst2man \
+	    "$${_file}" \
+	    "$${PWD}/build/$${_file%.rst}"; \
+	done
 
 install: install-doc install-man
 
