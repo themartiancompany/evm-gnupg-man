@@ -73,14 +73,14 @@ install-doc:
 	#   $(DOC_FILES) \
 	#   -t \
 	#   $(DOC_DIR)
-	$(INSTALL_FILE) \
+	$(_INSTALL_FILE) \
 	  "README.md" \
 	  -t \
 	  $(DOC_DIR)/README.man.md
 
 install-man:
 
-	$(INSTALL_DIR) \
+	$(_INSTALL_DIR) \
 	  "$(MAN_DIR)/man1"
 	rst2man \
 	  "evm-gpg.1.rst" \
