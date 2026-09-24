@@ -75,4 +75,11 @@ install-man:
 	  "evm-gpg.1.rst" \
 	  "$(MAN_DIR)/man1/evm-gpg.1"
 
+uninstall-man:
+
+	rm \
+	  -rf \
+	  "$(MAN_DIR)/man1/evm-gpg.1"
+
+
 .PHONY: install install-doc install-man
