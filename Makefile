@@ -114,6 +114,7 @@ build-man:
 	  "build/variables.rst"; \
 	cp \
 	  $(MAN_FILES) \
+	  "AUTHORS.rst" \
 	  "variables.rst" \
 	  "build"; \
 	_MAN_HTTP_URL="$(_MAN_HTTP_URL)"; \
