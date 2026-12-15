@@ -265,7 +265,7 @@ build-man-html-pandoc:
 	rst2html \
 	  --initial-header-level=2 \
 	  "$${PWD}/AUTHORS.rst" \
-	  "$${PWD}/AUTHORS.html"; \
+	  "$${PWD}/AUTHORS.temp.html"; \
 	pandoc \
 	  --verbose \
 	  -M \
