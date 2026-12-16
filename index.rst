@@ -26,6 +26,7 @@
    along with this program.
    If not, see <https://www.gnu.org/licenses/>.
 
+.. role:: command(strong)
 
 ==============================================================================
 Ethereum Virtual Machine GNU Privacy Guard (EVM GNUPG) manual pages
