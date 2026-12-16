@@ -25,7 +25,7 @@
 #    If not, see <https://www.gnu.org/licenses/>.
 
 SHELL ?= bash
-_VERSION ?= 0.1.1.1.1
+_VERSION ?= 0.0.0.0.0.0.0.0.1.1.1.1.1.1
 _PROJECT=evm-gnupg
 _DATA_TYPE ?= man
 _GHPAGES_CUSTOM_DOMAIN ?= true
