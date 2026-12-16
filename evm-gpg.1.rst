@@ -26,6 +26,9 @@
    along with this program.
    If not, see <https://www.gnu.org/licenses/>.
 
+.. role:: man(strong)
+.. role:: command(strong)
+.. role:: subcommand(strong)
 
 ===========
 evm-gpg
@@ -41,7 +44,7 @@ Ethereum Virtual Machine (EVM) compatible GNU Privacy Guard wrapper
 Synopsis
 ========
 
-evm-gpg *[options]* *command* *[command_args]*
+:command:`evm-gpg` *[options]* *command* *[command_args]*
 
 
 Description
@@ -299,12 +302,29 @@ Copyright Pellegrino Prevete. AGPL-3.0.
 See also
 ========
 
-* evm-gpg-key-address-check
-* evm-gpg-decrypt
-* evm-openpgp-key-publish
-* evm-openpgp-key-receive
-* evm-wallet
-* evm-contract-call
-* gpg-key-info
+:man:`evm-gpg-key-address-check`
+
+:man:`evm-gpg-decrypt`
+
+:man:`evm-openpgp-key-publish`
+
+  Used by :command:`evm-gpg` to
+  publish keys from the EVM
+  OpenPGP Key Server.
+
+:man:`evm-openpgp-key-receive`
+
+  Used by :command:`evm-gpg` to
+  retrieve keys from the EVM
+  OpenPGP Key Server.
+
+:man:`evm-wallet`
+
+  The wallet natively supported
+  by :command:`evm-gpg`.
+
+:man:`evm-contract-call`
+
+:man:`gpg-key-info`
 
 .. include:: variables.rst

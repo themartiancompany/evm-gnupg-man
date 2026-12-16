@@ -31,7 +31,7 @@
 Ethereum Virtual Machine GNU Privacy Guard (EVM GNUPG) manual pages
 ==============================================================================
 
-.. [1]  `evm-gpg`_
+.. [1]  |evm-gpg|_
 
         GNUPG wrapper compatible
         with the "OpenPGP on Ethereum"
@@ -41,6 +41,18 @@ Ethereum Virtual Machine GNU Privacy Guard (EVM GNUPG) manual pages
 
 See also
 ============
+
+.. [2]  |evm-openpgp-key-receive|_
+
+        Used by :command:`evm-gpg` to
+        retrieve keys from the EVM
+        OpenPGP Key Server.
+
+.. [3]  |evm-openpgp-key-publish|_
+
+        Used by :command:`evm-gpg` to
+        publish keys from the EVM
+        OpenPGP Key Server.
 
 .. [2]  `EVM GNUPG Github git repository`_
 

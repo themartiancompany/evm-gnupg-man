@@ -25,14 +25,19 @@
 #    If not, see <https://www.gnu.org/licenses/>.
 
 SHELL ?= bash
-_VERSION ?= 0.0.0.0.0.0.0.0.1.1.1.1.1.1
+_VERSION ?= 0.1.1.1.1
 _PROJECT=evm-gnupg
+_DATA_TYPE ?= man
 _GHPAGES_CUSTOM_DOMAIN ?= true
 _DOMAIN_ROOT ?= humaninstrumentalityproject.org
-_MAN_DOMAIN ?= $(_PROJECT).man.$(_DOMAIN_ROOT)
+_DOMAIN ?= $(_PROJECT).$(_DATA_TYPE).$(_DOMAIN_ROOT)
+_DATA_DOMAIN ?= $(_PROJECT).data.$(_DOMAIN_ROOT)
 _GITHUB_NS ?= themartiancompany
-_GHPAGES_MAN_HTTP_URL ?= https://$(_GITHUB_NS).github.io/$(_PROJECT)-man
-_MAN_HTTP_URL ?= https://$(_MAN_DOMAIN)
+_GHPAGES_HTTP_URL ?= https://$(_GITHUB_NS).github.io/$(_PROJECT)-$(_DATA_TYPE)
+_GHPAGES_DATA_HTTP_URL ?= https://$(_GITHUB_NS).github.io/$(_PROJECT)-data
+_HTTP_URL ?= https://$(_DOMAIN)
+_DATA_HTTP_URL ?= https://$(_DATA_DOMAIN)
+HTML_GENERATOR ?= pandoc
 PREFIX ?= /usr/local
 DOC_DIR=$(DESTDIR)$(PREFIX)/share/doc/$(_PROJECT)
 DATA_DIR=$(DESTDIR)$(PREFIX)/share/$(_PROJECT)
@@ -62,33 +67,34 @@ install: install-doc install-man
 
 gh-pages:
 
-	make \
-	  build-man-html
-	git \
-	  init \
-	    "build" \
-	    --initial-branch \
-	      "gh-pages" || \
 	git \
 	  clone \
-	    "https://github.com/$(_GITHUB_NS)/$(_PROJECT)-man" \
+	    "https://github.com/$(_GITHUB_NS)/$(_PROJECT)-$(_DATA_TYPE)" \
 	    --branch \
 	      "gh-pages" \
 	    "build" || \
 	true; \
 	git \
+	  init \
+	    "build" \
+	    --initial-branch \
+	      "gh-pages" || \
+	true; \
+	make \
+	  build-man-html; \
+	git \
 	  -C \
 	    "build" \
 	  remote \
 	    add \
-	      "origin" \
-	      "github:$(_GITHUB_NS)/$(_PROJECT)-man" || \
+	      "origin-$(_GITHUB_NS)" \
+	      "github:$(_GITHUB_NS)/$(_PROJECT)-$(_DATA_TYPE)" || \
 	true; \
 	git \
 	  -C \
 	    "build" \
 	  pull \
-	    "origin" \
+	    "origin-$(_GITHUB_NS)" \
 	      "gh-pages" || \
 	true; \
 	cd \
@@ -108,23 +114,30 @@ build-man:
 	mkdir \
 	  -p \
 	  "build"
+	cp \
+	  $(MAN_FILES) \
+	  AUTHORS.rst \
+	  "build"; \
 	sed \
 	  "s/insert.version.here/$(_VERSION)/g" \
 	  "variables.rst" > \
 	  "build/variables.rst"; \
-	cp \
-	  $(MAN_FILES) \
-	  "AUTHORS.rst" \
-	  "variables.rst" \
-	  "build"; \
-	_MAN_HTTP_URL="$(_MAN_HTTP_URL)"; \
-	if [[ "$(_GHPAGES_CUSTOM_DOMAIN)" == "true" ]]; then \
-	  _MAN_HTTP_URL="$(_GHPAGES_MAN_HTTP_URL)"; \
+	_HTTP_URL="$(_HTTP_URL)"; \
+	_DATA_HTTP_URL="$(_DATA_HTTP_URL)"; \
+	if [[ "$(_GHPAGES_CUSTOM_DOMAIN)" == "false" ]]; then \
+	  _HTTP_URL="$(_GHPAGES_HTTP_URL)"; \
+	  _DATA_HTTP_URL="$(_GHPAGES_DATA_HTTP_URL)"; \
 	fi; \
-	sed \
-	  "s|insert.domain.here|$${_MAN_HTTP_URL}|g" \
-	  -i \
-	  "build/variables.rst"; \
+	for _file in "build/"*".rst"; do \
+	  sed \
+	    "s|insert.domain.here|$${_HTTP_URL}|g" \
+	    -i \
+	    "$${_file}"; \
+	  sed \
+	    "s|insert.data.domain.here|$${_DATA_HTTP_URL}|g" \
+	    -i \
+	    "$${_file}"; \
+	done; \
 	make \
 	  build-man-docutils
 
@@ -135,6 +148,8 @@ build-man-docutils:
 	echo \
 	  "$${PWD}"; \
 	for _file in $(MAN_FILES); do \
+	  echo \
+	    "Building manual for '$${_file}'."; \
 	  rst2man \
 	    "$${PWD}/$${_file}" \
 	    "$${PWD}/$${_file%.rst}"; \
@@ -146,7 +161,11 @@ build-man-pandoc:
 	  build; \
 	echo \
 	  "$${PWD}"; \
+	ls \
+	  -ls; \
 	for _file in $(MAN_FILES); do \
+	  echo \
+	    "Building manual for '$${_file}'."; \
 	  pandoc \
 	    --verbose \
 	    -M \
@@ -164,17 +183,46 @@ build-man-pandoc:
 build-man-html:
 
 	make \
-	  "build-man"; \
+	  build-man; \
+	sed \
+	  "s/insert.version.here/$(_VERSION)/g" \
+	  "index.variables.rst" > \
+	  "build/index.variables.rst"; \
 	cp \
+	  -v \
 	  "index.rst" \
 	  *".html" \
 	  *".css" \
 	  "build"; \
-	for _file in *"tags.html"; do \
+	_HTTP_URL="$(_HTTP_URL)"; \
+	_DATA_HTTP_URL="$(_DATA_HTTP_URL)"; \
+	if [[ "$(_GHPAGES_CUSTOM_DOMAIN)" == "false" ]]; then \
+	  _HTTP_URL="$(_GHPAGES_HTTP_URL)"; \
+	  _DATA_HTTP_URL="$(_GHPAGES_DATA_HTTP_URL)"; \
+	fi; \
+	for _file in "build/"*"tags.html"; do \
 	  sed \
-	    "s|insert.domain.here|$${_MAN_HTTP_URL}|g" \
+	    "s|insert.domain.here|$${_HTTP_URL}|g" \
 	    -i \
-	    "build/$${_file}"; \
+	    "$${_file}"; \
+	  sed \
+	    "s|insert.data.domain.here|$${_DATA_HTTP_URL}|g" \
+	    -i \
+	    "$${_file}"; \
+	done; \
+	for _file in "build/"*".rst"; do \
+	  sed \
+	    "s|insert.version.here|$(_VERSION)|g" \
+	    -i \
+	    "$${_file}"; \
+	  sed \
+	    "s|insert.domain.here|$${_HTTP_URL}|g" \
+	    -i \
+	    "$${_file}"; \
+	  sed \
+	    "s|insert.data.domain.here|$${_DATA_HTTP_URL}|g" \
+	    -i \
+	    "$${_file}"; \
 	done; \
 	make \
 	  build-man-html-pandoc; \
@@ -193,6 +241,8 @@ build-man-html-docutils:
 	cd \
 	  "build"; \
 	for _file in $(MAN_FILES); do \
+	echo \
+	  "Building HTML manual for '$${_file}'."; \
 	  cat \
 	    "$${_file%.rst}" | \
 	    groff \
@@ -201,6 +251,8 @@ build-man-html-docutils:
 	        "html" > \
 	    "$${_file%.1.rst}.html"; \
 	done; \
+	echo \
+	  "Building HTML manual index page."; \
 	rst2html \
 	  "$${PWD}/index.rst" \
 	  "$${PWD}/index.html"; \
@@ -210,6 +262,8 @@ build-man-html-pandoc:
 	cd \
 	  "build"; \
 	for _file in $(MAN_FILES); do \
+	  echo \
+	    "Building HTML manual for '$${_file}'."; \
 	  cat \
 	    "$${PWD}/$${_file%.rst}" | \
 	    groff \
@@ -239,6 +293,8 @@ build-man-html-pandoc:
 	    -vrf \
 	    "$${PWD}/$${_file%.1.rst}.temp.html"; \
 	done; \
+	echo \
+	  "Building HTML manual index."; \
 	rst2html \
 	  --initial-header-level=2 \
 	  "$${PWD}/index.rst" \
@@ -262,6 +318,8 @@ build-man-html-pandoc:
 	  -o \
 	    "$${PWD}/index.html" || \
 	true; \
+	echo \
+	  "Building AUTHORS file HTML page."; \
 	rst2html \
 	  --initial-header-level=2 \
 	  "$${PWD}/AUTHORS.rst" \
@@ -287,7 +345,7 @@ build-man-html-pandoc:
 	true; \
 	rm \
 	  -vrf \
-	  "$${PWD}/AUTHORS.html" \
+	  "$${PWD}/AUTHORS.temp.html" \
 	  "$${PWD}/index.temp.html"
 
 
@@ -326,7 +384,7 @@ publish-gh-pages:
 	  "build"; \
 	git \
 	  push \
-	    "origin" \
+	    "origin-$(_GITHUB_NS)" \
 	    "gh-pages" \
 	    --force
 
