@@ -101,6 +101,7 @@ gh-pages:
 	  build; \
 	git \
 	  add \
+	    "COPYING" \
 	    *".html"; \
 	git \
  	  commit \
@@ -116,7 +117,7 @@ build-man:
 	  "build"
 	cp \
 	  $(MAN_FILES) \
-	  AUTHORS.rst \
+	  "AUTHORS.rst" \
 	  "build"; \
 	sed \
 	  "s/insert.version.here/$(_VERSION)/g" \
@@ -191,6 +192,7 @@ build-man-html:
 	cp \
 	  -v \
 	  "index.rst" \
+	  "COPYING" \
 	  *".html" \
 	  *".css" \
 	  "build"; \
