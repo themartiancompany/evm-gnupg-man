@@ -55,13 +55,13 @@ See also
         publish keys from the EVM
         OpenPGP Key Server.
 
-.. [2]  `EVM GNUPG Github git repository`_
+.. [4]  `EVM GNUPG Github git repository`_
 
-.. [4]  `OpenPGP on Ethereum specification`_
+.. [5]  `OpenPGP on Ethereum specification`_
 
-.. [5]  `Ethereum Virtual Machine File System documentation`_
+.. [6]  `Ethereum Virtual Machine File System documentation`_
 
-.. [6]  `LibEVM documentation`_
+.. [7]  `LibEVM documentation`_
 
 Bugs
 =======
